@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "piano-practice",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["dev-server.cjs"],
+      "port": 5173
+    }
+  ]
+}

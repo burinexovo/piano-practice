@@ -237,6 +237,23 @@ a{color:var(--teal)}
 /* White/black keys and dark notation on a light score are theme-independent. */
 #read-staff svg,#read-key-staff svg,#rest-cards svg,#rest-question svg{background:#fffdf8;color:#203b37;border-radius:10px}
 .map-preview,#read-map-viewport{background:#fffdf8;color:#203b37}
+/* Quiz feedback: green for correct, red for wrong. */
+:root{--ok:#2e7d4f;--bad:#b8402f}
+:root[data-theme="dark"]{--ok:#7fd29d;--bad:#f08a7a}
+#read-score.ok,.read-results .ok{color:var(--ok)}
+#read-score.bad,.read-results .bad{color:var(--bad)}
+#read-score.ok,#read-score.bad{font-weight:700;font-size:15px}
+#read-choices button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+#read-choices button.bad{border-color:var(--bad);color:var(--bad);font-weight:700}
+.read-results{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.read-results button{width:100%;text-align:left;padding:6px 10px;font-size:14px}
+.read-results button.hint{color:var(--muted)}
+.read-results button[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:1px}
+.read-613-scroll svg{display:block;width:100%;min-width:620px;height:auto;border-radius:10px}
+.read-613-legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
+.read-613-legend .dot{display:inline-block;width:12px;height:9px;border-radius:50%;border:2.5px solid;margin-right:6px;vertical-align:middle}
+.read-613-legend .anchor{border-color:#c0612b}.read-613-legend .fill{border-color:#2f6fa8}
+:root[data-theme="dark"] .read-613-legend .anchor{border-color:#e39b8f}:root[data-theme="dark"] .read-613-legend .fill{border-color:#8ab8e6}
 .map-preview .small{color:#63736a}
 :root[data-theme="dark"] .map-preview,:root[data-theme="dark"] .map-preview:hover{background:#fffdf8;color:#203b37}
 .key-bed .white-key:hover{background:#e4ece1}
@@ -256,11 +273,12 @@ a{color:var(--teal)}
 
 <section id="reading" class="hidden">
 <div class="panel"><div class="paneltop"><div><h2>Note reading: Position → Note name → Solfege</h2><p class="small">Fixed-do solfege: C Do · D Re · E Mi · F Fa · G Sol · A La · B Si. The number indicates the octave; a new octave begins on C.</p></div></div>
-<div class="controls"><label>Clef<select id="read-clef"><option value="treble">Treble staff</option><option value="bass">Bass staff</option></select></label><label>Practice range<select id="read-range"><option value="0">Staff lines and spaces</option><option value="1">One ledger line above and below</option><option value="2">Two ledger lines above and below</option><option value="3" selected>Three ledger lines above and below</option></select></label><button id="read-prev">← Previous note</button><button id="read-next">Next note →</button></div>
-<div class="twocol"><div><div id="read-staff"></div><div class="practicebar"><button id="read-listen">♪ Hear this note</button><button id="read-quiz" class="primary">Note-reading quiz (10  questions)</button><button id="read-reveal">Show answer</button><button id="read-question-next" hidden>Next question →</button></div><p id="read-answer" aria-live="polite"></p><p id="read-score" class="small" aria-live="polite">Read the position, then name the note and its solfege.</p><div id="read-choices" class="practicebar"></div></div><div><h3>Five lines and four spaces, bottom to top</h3><div id="read-table"></div><div class="tip">Middle C (C4) sits on the first ledger line below the treble staff or above the bass staff. Both refer to the same key. Clefs do not permanently assign a hand.</div></div></div>
+<div class="controls"><label>Clef<select id="read-clef"><option value="treble">Treble staff</option><option value="bass">Bass staff</option><option value="grand">Treble + bass</option></select></label><label>Practice range<select id="read-range"><option value="0">Staff lines and spaces</option><option value="3" selected>Three ledger lines above and below</option><option value="up">Upper 3 ledger lines only</option><option value="down">Lower 3 ledger lines only</option></select></label><label>Quiz length<select id="read-count"><option>10</option><option>15</option><option>20</option><option selected>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select></label><button id="read-prev">← Previous note</button><button id="read-next">Next note →</button></div>
+<div class="twocol"><div><div id="read-staff"></div><div class="practicebar"><button id="read-listen">♪ Hear this note</button><button id="read-quiz" class="primary">Note-reading quiz</button><button id="read-reveal" hidden>Show answer</button><button id="read-question-next" hidden>Next question →</button></div><p id="read-answer" aria-live="polite"></p><p id="read-score" class="small" aria-live="polite">Read the position, then name the note and its solfege.</p><div id="read-choices" class="practicebar"></div><div id="read-results"></div></div><div><h3>Five lines and four spaces, bottom to top</h3><div id="read-table"></div><div class="tip">Middle C (C4) sits on the first ledger line below the treble staff or above the bass staff. Both refer to the same key. Clefs do not permanently assign a hand.</div></div></div>
 </div>
 <div id="read-reference" class="panel"><h3>Grand staff ↔ Keyboard</h3><p class="small">Each white key aligns with its staff note. The chart closes when a quiz starts. Viewing it before answering counts as a hint. Click the preview to enlarge it.</p><div class="practicebar"><button id="read-map-toggle" aria-expanded="false" aria-controls="read-map-content">Open reference chart</button><span id="read-hint-state" class="small" aria-live="polite"></span></div><div id="read-map-content" hidden><button id="read-map-preview" class="map-preview" aria-label="Enlarge the grand-staff keyboard chart"><span id="read-map"></span><span>Click to enlarge ↗</span></button><p class="small">C4 is middle C; octaves are labeled C1–C8. Fixed-do solfege: C Do, D Re, E Mi, F Fa, G Sol, A La, B Si. Actual pitches are shown with ledger lines. Printed music may instead use octave marks or a clef change.</p></div></div>
 <div class="panel"><h3>Ledger-line reference: learn three on each side</h3><p class="small">The table lists notes on ledger lines; the spaces also contain notes. Moving from a line to the next space advances one note; moving to the next line skips one note.</p><div class="tablewrap"><table><thead><tr><th>Position</th><th>Treble staff</th><th>Bass staff</th></tr></thead><tbody id="read-ledgers"></tbody></table></div><div class="tip">Above the treble staff: F5 → G5 (space) → A5 (first ledger line) → B5 (space) → C6 (second ledger line). There is no fixed ledger-line limit. Very high or low passages may use 8va, 8vb, or a clef change for readability.</div></div>
+<div class="panel" id="read-613"><h3>The 6-1-3 method: anchor A·C·E, then work outward</h3><p class="small">Use numbered notation: 1 C/Do · 2 D/Re · 3 E/Mi · 4 F/Fa · 5 G/Sol · 6 A/La · 7 B/Si. Line-to-line or space-to-space is always a third, so going up reads 6 → 1 → 3 → 5 → 7 → 2 → 4 → 6…</p><div class="tablewrap read-613-scroll"><div id="read-613-staff"></div></div><div class="read-613-legend small"><span><i class="dot anchor"></i>6-1-3 anchors: A C E</span><span><i class="dot fill"></i>5-7-2-4 fill-ins: G B D F</span></div><div class="tablewrap"><table><thead><tr><th>Region</th><th>6-1-3 (A C E)</th><th>5-7-2-4 (G B D F)</th></tr></thead><tbody id="read-613-table"></tbody></table></div><div class="tip">Learn only the orange 6-1-3 groups first: bass-staff spaces, around middle C, treble-staff spaces, and the ledger lines above and below — every one is A-C-E. For any other note, count by thirds (5-7-2-4) from the nearest 6-1-3 group.</div></div>
 <div class="panel" id="read-keyboard-panel"><h3>88 key map: A0 → C8</h3><p>The white key immediately left of each pair of black keys is C (Do). Middle C is C4, the 40th key from the left when counting both colors.</p><div class="twocol"><div id="read-key-staff"></div><div><h3 id="read-key-name" aria-live="polite"></h3><p id="read-key-position"></p><p class="small">C4 is middle C. Black keys use sharp spellings: C♯4 is Do♯, on the same staff position as C4 but a semitone higher.</p><div class="practicebar"><button id="read-key-lower">← Down a semitone</button><button id="read-key-higher">Up a semitone →</button><button id="read-key-middle">Middle C</button></div></div></div><div class="keyboard" id="read-piano"></div><p class="small">Click any key to see its staff position, note name, and fixed-do solfege. Arrow keys move by a semitone. Black keys are spelled with sharps.</p><div class="tablewrap"><table><thead><tr><th>Octave group</th><th>Range</th><th>Keys</th></tr></thead><tbody><tr><td>Lowest end</td><td>A0–B0</td><td>3</td></tr><tr><td>Seven complete octaves</td><td>C1–B1, C2–B2, …, C7–B7</td><td>7 × 12＝84</td></tr><tr><td>Highest end</td><td>C8</td><td>1</td></tr><tr><td>Total</td><td>A0–C8</td><td>88</td></tr></tbody></table></div><p>A0: 27.5 Hz · C4: approximately  261.63 Hz · A4: 440 Hz · C8: approximately  4186 Hz (using  A4＝440 Hz in twelve-tone equal temperament). </p></div>
 <div class="panel"><h3>Five minutes a day</h3><p>1 minute: note names and solfege → 1 minute: staff lines and spaces → 2 minutes: read a note and find its key → 1 minute: quiz.</p><p class="small">Progress from staff notes to one, two, then three ledger lines. Accuracy comes before speed.</p></div>
 </section>
@@ -349,13 +367,28 @@ draw();drawchords();
 
 (()=>{
 const el=id=>document.getElementById(id), names=['C','D','E','F','G','A','B'], sol=['Do','Re','Mi','Fa','Sol','La','Si'], semis=[0,2,4,5,7,9,11];
-const rs={clef:'treble',range:3,pos:0,quiz:false,revealed:true,answered:false,hinted:false,hintTotal:0,correct:0,total:0,index:0,results:[]};
+const rs={clef:'treble',range:'3',cur:{clef:'treble',pos:0},quiz:false,revealed:true,answered:false,hinted:false,hintTotal:0,correct:0,total:0,index:0,count:25,results:[],viewing:-1};
 let selectedMidi=60,questionTimer=null;
-const base=()=>rs.clef==='treble'?30:18;
+const baseOf=c=>c==='treble'?30:18;
+const curIdx=()=>baseOf(rs.cur.clef)+rs.cur.pos;
 const note=i=>({name:names[i%7]+Math.floor(i/7),sing:sol[i%7],midi:12*(Math.floor(i/7)+1)+semis[i%7]});
-const limit=()=>[-2*rs.range,8+2*rs.range];
+const RANGES={'0':[0,8],'3':[-6,14],'up':[9,14],'down':[-6,-1]};
+const limit=()=>RANGES[rs.range];
+const clefName=c=>c==='treble'?'Treble staff':'Bass staff';
 const where=p=>p<0?(p%2===0?'Ledger line below: '+(-p/2):'Space below staff'):p>8?(p%2===0?'Ledger line above: '+((p-8)/2):'Space above staff'):p%2===0?'Line '+(p/2+1):'Space '+((p+1)/2);
-function staff(){let y=190-rs.pos*10,hide=rs.quiz&&!rs.revealed,svg='<svg viewBox="0 0 360 300" style="width:100%;max-width:450px" role="img" aria-label="'+(rs.clef==='treble'?'high note':'low  note')+'staff, '+where(rs.pos)+'"><title>bottom to topcount  lineand  space</title>';for(let i=0;i<5;i++)svg+='<line x1="35" x2="325" y1="'+(190-i*20)+'" y2="'+(190-i*20)+'" stroke="currentColor" opacity=".5"/>';svg+='<text x="40" y="'+(rs.clef==='treble'?177:149)+'" font-size="'+(rs.clef==='treble'?84:62)+'" font-family="serif" fill="currentColor">'+(rs.clef==='treble'?'𝄞':'𝄢')+'</text>';for(let p=-2;p>=rs.pos;p-=2)svg+='<line x1="184" x2="228" y1="'+(190-p*10)+'" y2="'+(190-p*10)+'" stroke="currentColor"/>';for(let p=10;p<=rs.pos;p+=2)svg+='<line x1="184" x2="228" y1="'+(190-p*10)+'" y2="'+(190-p*10)+'" stroke="currentColor"/>';svg+='<ellipse cx="206" cy="'+y+'" rx="12" ry="8" transform="rotate(-18 206 '+y+')" fill="currentColor"/><text x="180" y="285" text-anchor="middle" font-size="15" fill="currentColor">'+(hide?'Name the note and solfege':where(rs.pos))+'</text></svg>';el('read-staff').innerHTML=svg;}
+const label=c=>(rs.clef==='grand'?clefName(c.clef)+' · ':'')+where(c.pos);
+function spots(){const [lo,hi]=limit(),clefs=rs.clef==='grand'?['bass','treble']:[rs.clef],out=[];for(const c of clefs)for(let p=lo;p<=hi;p++)out.push({clef:c,pos:p,idx:baseOf(c)+p});return out.sort((a,b)=>a.idx-b.idx||(a.clef==='bass'?-1:1));}
+const spotIndex=()=>spots().findIndex(s=>s.clef===rs.cur.clef&&s.pos===rs.cur.pos);
+function staff(){
+const grand=rs.clef==='grand',st=grand?8:10,H=grand?440:300,x1=grand?48:35,staves=grand?[['treble',150],['bass',330]]:[[rs.clef,190]],hide=rs.quiz&&!rs.revealed,c=rs.cur;
+let svg='<svg viewBox="0 0 360 '+H+'" style="width:100%;max-width:450px" role="img" aria-label="'+(grand?'Grand staff':clefName(c.clef))+', '+label(c)+'"><title>bottom to topcount  lineand  space</title>';
+if(grand)svg+='<path d="M38 '+(150-8*st)+' Q26 '+(150-8*st)+' 33 240 Q26 330 38 330" fill="none" stroke="currentColor" stroke-width="2"/><line x1="'+x1+'" x2="'+x1+'" y1="'+(150-8*st)+'" y2="330" stroke="currentColor"/>';
+for(const [cl,b] of staves){for(let i=0;i<5;i++)svg+='<line x1="'+x1+'" x2="325" y1="'+(b-i*2*st)+'" y2="'+(b-i*2*st)+'" stroke="currentColor" opacity=".5"/>';svg+='<text x="'+(x1+5)+'" y="'+(cl==='treble'?b-1.3*st:b-4.1*st)+'" font-size="'+(cl==='treble'?8.4*st:6.2*st)+'" font-family="serif" fill="currentColor">'+(cl==='treble'?'𝄞':'𝄢')+'</text>';}
+const b=staves.find(s=>s[0]===c.clef)[1],y=b-c.pos*st,lx=[206-2.2*st,206+2.2*st];
+for(let p=-2;p>=c.pos;p-=2)svg+='<line x1="'+lx[0]+'" x2="'+lx[1]+'" y1="'+(b-p*st)+'" y2="'+(b-p*st)+'" stroke="currentColor"/>';
+for(let p=10;p<=c.pos;p+=2)svg+='<line x1="'+lx[0]+'" x2="'+lx[1]+'" y1="'+(b-p*st)+'" y2="'+(b-p*st)+'" stroke="currentColor"/>';
+svg+='<ellipse cx="206" cy="'+y+'" rx="'+1.2*st+'" ry="'+0.8*st+'" transform="rotate(-18 206 '+y+')" fill="currentColor"/><text x="180" y="'+(H-15)+'" text-anchor="middle" font-size="15" fill="currentColor">'+(hide?'Name the note and solfege':label(c))+'</text></svg>';
+el('read-staff').innerHTML=svg;}
 function keyInfo(m){const pc=m%12,oct=Math.floor(m/12)-1,letter=['C','C','D','D','E','F','F','G','G','A','A','B'][pc],sharp=!semis.includes(pc),idx=names.indexOf(letter);return {name:letter+(sharp?'♯':'')+oct,sing:sol[idx]+(sharp?'♯':''),diatonic:oct*7+idx,sharp,midi:m};}
 function piano(){let whites=[];for(let m=21;m<=108;m++)if(semis.includes(m%12))whites.push(m);el('read-piano').innerHTML='<div class="key-bed" role="group" aria-label="88 key piano, Click to explore a pitch">'+whites.map((m,i)=>{let n=keyInfo(m);return '<button type="button" class="white-key" style="left:'+i*30+'px" data-midi="'+m+'" aria-label="'+n.name+' ／ '+n.sing+'" aria-pressed="'+(selectedMidi===m)+'">'+(m%12===0||m===21?n.name:'')+'</button>'}).join('')+Array.from({length:88},(_,i)=>i+21).filter(m=>!semis.includes(m%12)).map(m=>{let n=keyInfo(m);return '<button type="button" class="black-key" style="left:'+(whites.filter(v=>v<m).length*30-9)+'px" data-midi="'+m+'" aria-label="'+n.name+' ／ '+n.sing+'" aria-pressed="'+(selectedMidi===m)+'"></button>'}).join('')+'</div>';keyStaff();}
 function keyStaff(){const n=keyInfo(selectedMidi),bass=n.diatonic<28,b=bass?18:30,bottom=bass?330:200,pos=n.diatonic-b,y=bottom-pos*6,x=210;let out='<svg viewBox="0 0 360 460" role="img" aria-label="'+n.name+'  on the grand staff"><title>'+n.name+' ／ '+n.sing+'</title>';for(const by of [200,330])for(let i=0;i<5;i++)out+='<line x1="30" x2="330" y1="'+(by-i*12)+'" y2="'+(by-i*12)+'" stroke="currentColor" opacity=".45"/>';out+='<text x="40" y="200" font-family="serif" font-size="72" fill="currentColor">𝄞</text><text x="40" y="313" font-family="serif" font-size="52" fill="currentColor">𝄢</text>';for(let p=-2;p>=pos;p-=2)out+='<line x1="194" x2="226" y1="'+(bottom-p*6)+'" y2="'+(bottom-p*6)+'" stroke="currentColor"/>';for(let p=10;p<=pos;p+=2)out+='<line x1="194" x2="226" y1="'+(bottom-p*6)+'" y2="'+(bottom-p*6)+'" stroke="currentColor"/>';if(n.sharp)out+='<text x="178" y="'+(y+6)+'" font-size="25" fill="currentColor">♯</text>';out+='<ellipse cx="'+x+'" cy="'+y+'" rx="11" ry="7" transform="rotate(-18 '+x+' '+y+')" fill="currentColor"/></svg>';el('read-key-staff').innerHTML=out;el('read-key-name').textContent=n.name+' ／ '+n.sing;el('read-key-position').textContent=(bass?'Bass staff':'Treble staff')+' · '+where(pos)+(n.sharp?' · raised by a semitone':'')+' · Key number from the left:  '+(selectedMidi-20)+' key';el('read-key-lower').disabled=selectedMidi===21;el('read-key-higher').disabled=selectedMidi===108;}
@@ -363,58 +396,85 @@ function selectKey(m){selectedMidi=Math.max(21,Math.min(108,m));tone(selectedMid
 el('read-piano').onclick=e=>{const b=e.target.closest('[data-midi]');if(b)selectKey(+b.dataset.midi)};
 el('read-piano').onkeydown=e=>{const b=e.target.closest('[data-midi]');if(b&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();selectKey(+b.dataset.midi+(e.key==='ArrowRight'?1:-1));el('read-piano').querySelector('[data-midi="'+selectedMidi+'"]').focus();}};
 el('read-key-lower').onclick=()=>selectKey(selectedMidi-1);el('read-key-higher').onclick=()=>selectKey(selectedMidi+1);el('read-key-middle').onclick=()=>selectKey(60);
-function draw(){el('read-clef').disabled=rs.quiz;el('read-range').disabled=rs.quiz;el('read-quiz').textContent=rs.quiz?'Restart 10  questions':'Note-reading quiz (10  questions)';el('read-keyboard-panel').classList.toggle('hidden',rs.quiz&&!rs.revealed);el('read-map-toggle').textContent=el('read-map-content').hidden?(rs.quiz&&!rs.revealed?'View reference chart (Hint)':'Open reference chart'):'Close reference chart';el('read-table').hidden=rs.quiz&&!rs.revealed;el('read-ledgers').closest('.panel').classList.toggle('hidden',rs.quiz&&!rs.revealed);const n=note(base()+rs.pos);staff();piano();el('read-answer').textContent=rs.quiz&&!rs.revealed?'Answer hidden. Read the note first.':n.name+' ／ '+n.sing+' · '+where(rs.pos);const [lo,hi]=limit();el('read-prev').disabled=rs.quiz||rs.pos<=lo;el('read-next').disabled=rs.quiz||rs.pos>=hi;el('read-table').innerHTML='<table><thead><tr><th>Position</th><th>Note name／Solfege</th></tr></thead><tbody>'+Array.from({length:9},(_,p)=>{let a=note(base()+p);return '<tr><td>'+where(p)+'</td><td>'+a.name+' ／ '+a.sing+'</td></tr>'}).join('')+'</tbody></table>';}
-function study(){clearTimeout(questionTimer);el('read-question-next').hidden=true;rs.quiz=false;el('read-map-toggle').textContent=el('read-map-content').hidden?'Open reference chart':'Close reference chart';el('read-hint-state').textContent='';rs.revealed=true;el('read-choices').innerHTML='';el('read-score').textContent='Read the position, then name the note and its solfege.';draw();}
-el('read-clef').onchange=()=>{rs.clef=el('read-clef').value;study()};el('read-range').onchange=()=>{rs.range=+el('read-range').value;const [lo,hi]=limit();rs.pos=Math.max(lo,Math.min(hi,rs.pos));study()};el('read-prev').onclick=()=>{rs.pos--;study()};el('read-next').onclick=()=>{rs.pos++;study()};el('read-listen').onclick=()=>tone(note(base()+rs.pos).midi);
-function recordQuestion(isCorrect){
+function setScore(text,tone){const s=el('read-score');s.textContent=text;s.classList.toggle('ok',tone==='ok');s.classList.toggle('bad',tone==='bad');}
+function draw(){const hide=rs.quiz&&!rs.revealed;el('read-clef').disabled=rs.quiz;el('read-range').disabled=rs.quiz;el('read-count').disabled=rs.quiz;el('read-quiz').textContent=rs.quiz?'Restart '+rs.count+' questions':'Note-reading quiz ('+rs.count+' questions)';el('read-reveal').hidden=!rs.quiz;el('read-keyboard-panel').classList.toggle('hidden',hide);el('read-613').classList.toggle('hidden',hide);el('read-map-toggle').textContent=el('read-map-content').hidden?(hide?'View reference chart (Hint)':'Open reference chart'):'Close reference chart';el('read-table').hidden=hide;el('read-ledgers').closest('.panel').classList.toggle('hidden',hide);const n=note(curIdx());staff();piano();el('read-answer').textContent=hide?'Answer hidden. Read the note first.':n.name+' ／ '+n.sing+' · '+label(rs.cur);const list=spots(),k=spotIndex();el('read-prev').disabled=rs.quiz||k<=0;el('read-next').disabled=rs.quiz||k>=list.length-1;const clefs=rs.clef==='grand'?['treble','bass']:[rs.clef];el('read-table').innerHTML='<table><thead><tr><th>Position</th>'+clefs.map(c=>'<th>'+(clefs.length>1?clefName(c):'Note name／Solfege')+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:9},(_,p)=>'<tr><td>'+where(p)+'</td>'+clefs.map(c=>{let a=note(baseOf(c)+p);return '<td>'+a.name+' ／ '+a.sing+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';}
+function study(){clearTimeout(questionTimer);el('read-question-next').hidden=true;rs.quiz=false;rs.viewing=-1;el('read-results').replaceChildren();el('read-map-toggle').textContent=el('read-map-content').hidden?'Open reference chart':'Close reference chart';el('read-hint-state').textContent='';rs.revealed=true;el('read-choices').innerHTML='';setScore('Read the position, then name the note and its solfege.');draw();}
+function clampCur(){const list=spots();if(spotIndex()>=0)return;const want=curIdx();let best=list[0];for(const s of list)if(Math.abs(s.idx-want)<Math.abs(best.idx-want))best=s;rs.cur={clef:best.clef,pos:best.pos};}
+function stepSpot(d){const list=spots(),k=spotIndex(),s=list[Math.max(0,Math.min(list.length-1,k+d))];rs.cur={clef:s.clef,pos:s.pos};study();}
+el('read-clef').onchange=()=>{rs.clef=el('read-clef').value;if(rs.clef!=='grand')rs.cur={clef:rs.clef,pos:rs.cur.pos};clampCur();study()};el('read-range').onchange=()=>{rs.range=el('read-range').value;clampCur();study()};el('read-count').onchange=()=>{rs.count=+el('read-count').value;draw()};el('read-prev').onclick=()=>stepSpot(-1);el('read-next').onclick=()=>stepSpot(1);el('read-listen').onclick=()=>tone(note(curIdx()).midi);
+function recordQuestion(isCorrect,chosen){
 if(rs.answered)return;
 rs.answered=true;
-rs.results.push({name:note(base()+rs.pos).name,correct:isCorrect,hinted:rs.hinted});
+const n=note(curIdx());
+rs.results.push({clef:rs.cur.clef,pos:rs.cur.pos,name:n.name,sing:n.sing,correct:isCorrect,hinted:rs.hinted,chosen});
 if(rs.hinted)rs.hintTotal++;else{rs.total++;if(isCorrect)rs.correct++;}
 }
+function showResults(){
+el('read-results').replaceChildren();
+const head=document.createElement('p');head.className='small';head.textContent='Click any question to show its note on the staff.';
+const list=document.createElement('ol');list.className='read-results';
+rs.results.forEach((r,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className=r.hinted?'hint':r.correct?'ok':'bad';b.setAttribute('aria-pressed',String(rs.viewing===i));
+b.textContent='Q'+(i+1)+' · '+r.name+' ／ '+r.sing+' · '+(r.hinted?'Hint used':r.correct?'✓ Correct':'✗ Wrong'+(r.chosen?' (chose '+r.chosen+')':''));
+b.onclick=()=>{rs.viewing=i;rs.cur={clef:r.clef,pos:r.pos};rs.revealed=true;draw();list.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));const s=el('read-staff'),box=s.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)s.scrollIntoView({behavior:'smooth',block:'center'});};
+li.append(b);list.append(li);});
+el('read-results').append(head,list);
+}
 function finishQuiz(){
-clearTimeout(questionTimer);rs.quiz=false;rs.revealed=true;
+clearTimeout(questionTimer);rs.quiz=false;rs.revealed=true;rs.viewing=-1;
 el('read-choices').replaceChildren();el('read-question-next').hidden=true;
-el('read-score').textContent='Session score: '+(rs.correct*10)+' / 100  points · Total  10  questions · Correct without hints '+rs.correct+'  questions · Incorrect without hints '+(rs.total-rs.correct)+'  questions · Hint used '+rs.hintTotal+'  questions (not scored)';
-draw();
+const score=Math.round(rs.correct/rs.count*100);
+setScore('Session score: '+score+' / 100 · '+rs.count+' questions · correct without hints: '+rs.correct+' · wrong without hints: '+(rs.total-rs.correct)+' · hints used: '+rs.hintTotal+' (not scored)',score>=60?'ok':'bad');
+draw();showResults();
 }
 function advanceQuestion(){
 clearTimeout(questionTimer);
 if(!rs.quiz||!rs.answered)return;
-if(rs.index===10){finishQuiz();return;}
+if(rs.index===rs.count){finishQuiz();return;}
 newQuestion();
 }
 function newQuestion(){
 clearTimeout(questionTimer);rs.index++;
-const [lo,hi]=limit();let old=rs.pos;
-do{rs.pos=lo+Math.floor(Math.random()*(hi-lo+1))}while(rs.pos===old);
+const list=spots(),old=rs.cur;let s;
+do{s=list[Math.floor(Math.random()*list.length)]}while(s.clef===old.clef&&s.pos===old.pos&&list.length>1);
+rs.cur={clef:s.clef,pos:s.pos};
 rs.revealed=false;rs.answered=false;rs.hinted=false;
-el('read-question-next').hidden=true;el('read-question-next').textContent=rs.index===10?'View session score':'Next question →';
+el('read-question-next').hidden=true;el('read-question-next').textContent=rs.index===rs.count?'View session score':'Next question →';
 el('read-map-dialog').close();el('read-map-content').hidden=true;el('read-map-toggle').setAttribute('aria-expanded','false');el('read-hint-state').textContent='';
-const target=base()+rs.pos,options=[target];
-while(options.length<4){let v=base()+lo+Math.floor(Math.random()*(hi-lo+1));if(!options.includes(v))options.push(v);}
+const target=s.idx,pool=[...new Set(list.map(x=>x.idx))].filter(v=>v!==target),options=[target];
+while(options.length<4&&pool.length)options.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
 for(let i=options.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
 el('read-choices').replaceChildren(...options.map(i=>{
-let b=document.createElement('button'),n=note(i);b.textContent=n.name+' ／ '+n.sing;
+let b=document.createElement('button'),n=note(i);b.textContent=n.name+' ／ '+n.sing;b.dataset.idx=i;
 b.onclick=()=>{
 if(!rs.quiz||rs.answered)return;
-recordQuestion(i===target);rs.revealed=true;
-el('read-choices').querySelectorAll('button').forEach(x=>x.disabled=true);
-el('read-score').textContent='Question '+rs.index+' / 10  questions · '+(i===target?'Correct！':'Correct answer: '+note(target).name+' ／ '+note(target).sing)+(rs.hinted?' · Hint used':'')+' · about to'+(rs.index===10?'show session score':'move to the next question');
-draw();questionTimer=setTimeout(advanceQuestion,900);
+const right=i===target;recordQuestion(right,right?'':n.name+' ／ '+n.sing);rs.revealed=true;
+el('read-choices').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.idx===target)x.classList.add('ok');else if(x===b)x.classList.add('bad');});
+setScore('Question '+rs.index+' / '+rs.count+' · '+(right?'Correct!':'Wrong. Correct answer: '+note(target).name+' ／ '+note(target).sing)+(rs.hinted?' · Hint used':''),right?'ok':'bad');
+el('read-question-next').hidden=false;draw();el('read-question-next').focus();
 };return b;
 }));
-el('read-score').textContent='Question '+rs.index+' / 10  questions · 10 points per question; hinted answers earn no points.';draw();
+setScore('Question '+rs.index+' / '+rs.count+' · Scored out of 100 by accuracy; hinted questions are not scored.');draw();
 }
 el('read-reveal').onclick=()=>{
 clearTimeout(questionTimer);
-if(rs.quiz){if(!rs.answered){markHint();recordQuestion(false);}el('read-question-next').hidden=false;el('read-score').textContent='Question '+rs.index+' / 10  questions · Answer revealed; stay on this question; press “'+(rs.index===10?'View session score':'Next question')+'”continue. ';}
+if(rs.quiz){if(!rs.answered){markHint();recordQuestion(false,'');}el('read-question-next').hidden=false;setScore('Question '+rs.index+' / '+rs.count+' · Answer revealed. Press “'+(rs.index===rs.count?'View session score':'Next question')+'” to continue.');}
 rs.revealed=true;el('read-choices').replaceChildren();draw();
 };
 el('read-question-next').onclick=advanceQuestion;
 el('read-quiz').onclick=()=>{
-clearTimeout(questionTimer);rs.quiz=true;rs.index=0;rs.correct=0;rs.total=0;rs.hintTotal=0;rs.results=[];newQuestion();
+clearTimeout(questionTimer);rs.count=+el('read-count').value;rs.quiz=true;rs.index=0;rs.correct=0;rs.total=0;rs.hintTotal=0;rs.results=[];rs.viewing=-1;el('read-results').replaceChildren();newQuestion();
 };
+function draw613(){
+const groups=[['Lower ledgers','A1 C2 E2','G1 B1 D2 F2',[[18,'bass',[12,14,16]],[18,'bass',[11,13,15,17]]]],['Bass spaces','A2 C3 E3','G2 B2 D3 F3',[[18,'bass',[19,21,23]],[18,'bass',[18,20,22,24]]]],['Around middle C','A3 C4 E4','G3 B3 ／ D4 F4',[[30,'treble',[26,28,30]],[0,'mix',[25,27,29,31]]]],['Treble spaces','A4 C5 E5','G4 B4 D5 F5',[[30,'treble',[33,35,37]],[30,'treble',[32,34,36,38]]]],['Upper ledgers','A5 C6 E6','G5 B5 D6 F6',[[30,'treble',[40,42,44]],[30,'treble',[39,41,43,45]]]]];
+const st=6,T=120,B=240,W=700,num=i=>[1,2,3,4,5,6,7][i%7],anchor='#c0612b',fill='#2f6fa8';
+let out='<svg viewBox="0 0 '+W+' 330" role="img" aria-label="6-1-3 method on the grand staff: A C E anchors and G B D F fill-ins"><title>6-1-3 method</title><rect width="'+W+'" height="330" fill="#fffdf8"/><g font-family="Noto Sans TC, sans-serif">';
+for(const b of [T,B])for(let l=0;l<5;l++)out+='<line x1="40" x2="'+(W-14)+'" y1="'+(b-l*2*st)+'" y2="'+(b-l*2*st)+'" stroke="#52665d"/>';
+out+='<path d="M30 '+(T-8*st)+' Q18 '+(T-8*st)+' 25 '+((T+B-8*st)/2)+' Q18 '+B+' 30 '+B+'" fill="none" stroke="#203b37" stroke-width="2"/><line x1="40" x2="40" y1="'+(T-8*st)+'" y2="'+B+'" stroke="#203b37"/><text x="46" y="'+(T-1.3*st)+'" font-family="serif" font-size="'+8.4*st+'" fill="#203b37">𝄞</text><text x="47" y="'+(B-4.1*st)+'" font-family="serif" font-size="'+6.2*st+'" fill="#203b37">𝄢</text>';
+const tbl=[];let x=105;
+groups.forEach(([area,ace,gbdf,cols],g)=>{cols.forEach(([,clef,idxs],ci)=>{const color=ci===0?anchor:fill;idxs.forEach(i=>{const c=clef==='mix'?(i<28?'bass':'treble'):clef,b=c==='treble'?T:B,pos=i-baseOf(c),y=b-pos*st;for(let p=-2;p>=pos;p-=2)out+='<line x1="'+(x-13)+'" x2="'+(x+13)+'" y1="'+(b-p*st)+'" y2="'+(b-p*st)+'" stroke="#203b37"/>';for(let p=10;p<=pos;p+=2)out+='<line x1="'+(x-13)+'" x2="'+(x+13)+'" y1="'+(b-p*st)+'" y2="'+(b-p*st)+'" stroke="#203b37"/>';out+='<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="5.4" fill="#fffdf8" stroke="'+color+'" stroke-width="2.6"><title>'+note(i).name+' ／ '+note(i).sing+'</title></ellipse><text x="'+(x+(ci===0?-21:21))+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+color+'">'+num(i)+'</text>';});x+=ci===0?46:74;});
+out+='<text x="'+(x-97)+'" y="310" text-anchor="middle" font-size="13" fill="#52665d">'+area+'</text>';tbl.push('<tr><td>'+area+'</td><td>'+ace+'</td><td>'+gbdf+'</td></tr>');});
+out+='</g></svg>';el('read-613-staff').innerHTML=out;el('read-613-table').innerHTML=tbl.join('');}
+draw613();
 
 el('read-ledgers').innerHTML=[['Ledger line above:  1  line',40,28],['Ledger line above:  2  line',42,30],['Ledger line above:  3  line',44,32],['Ledger line below:  1  line',28,16],['Ledger line below:  2  line',26,14],['Ledger line below:  3  line',24,12]].map(([label,t,b])=>'<tr><td>'+label+'</td><td>'+note(t).name+' ／ '+note(t).sing+'</td><td>'+note(b).name+' ／ '+note(b).sing+'</td></tr>').join('');
 
