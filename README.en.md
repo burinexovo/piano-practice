@@ -1,4 +1,4 @@
-# Piano Practice
+# Piano Studio
 
 [Live website](https://burinexovo.github.io/piano-practice/)
 
@@ -22,16 +22,16 @@ Open [the English version](http://127.0.0.1:5173/piano-practice-en.html) or [the
 
 - Light theme is the default. Use the theme toggle at the top right to switch to dark mode; your choice is saved across both languages. Keys and notation retain clear contrast.
 - Exercises include right- and left-hand fingerings, keyboard demonstrations, and recorded piano samples. The sound toggle at the top right controls audio throughout the app.
-- Note-reading and rest quizzes contain 10 questions, worth 10 points each. Revealing an answer or using a hint earns no points for that question.
+- Choose 10–50 note-reading questions or 10 rest questions. Both quizzes are scored out of 100. Revealing an answer or using a hint earns no points for that question.
 - Hanon demonstrations cover ascending and descending basic patterns and three consecutive groups. Consult the original score for complete turns and endings.
 - Fingerings are suggestions; adapt them to your hand, phrasing, and teacher’s guidance.
 
 ### Updating the English version
 
-The Chinese HTML is the source. After changing it, update the translations in `scripts/en-translations.json` and regenerate the English page:
+Edit the shared source files in `src/`. After changing it, update the translations in `scripts/en-translations.json` and regenerate the English page:
 
 ```sh
-python3 scripts/build-english.py
+python3 scripts/build.py
 ```
 
 This preserves embedded fonts and audio unchanged. Both generated pages remain standalone and work offline.
@@ -45,3 +45,6 @@ This preserves embedded fonts and audio unchanged. Both generated pages remain s
 ### Roadmap
 
 See `TODO.md` (currently in Traditional Chinese). App packaging and MIDI integration are planned for later and have not been implemented.
+
+
+Daily checkmarks are saved locally by calendar date. Closing the timer stops it. Mark tasks complete manually. The Scales tab includes an eight-frame Blender lesson for ascending right-hand C major. See [Blender tools](tools/blender/README.md). Icons from Lucide 0.468.0 ([license](src/lucide-LICENSE.txt)).

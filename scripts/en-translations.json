@@ -725,5 +725,21 @@
   "第 '+(step+1)+' / '+d.ns.length+' 音 · ": "Note '+(step+1)+' / '+d.ns.length+' · ",
   "第 '+(active+1)+' / '+d.ns.length+' 音 · ": "Note '+(active+1)+' / '+d.ns.length+' · ",
   "第 '+(Math.floor(active/8)+1)+' 組 · ": "Group '+(Math.floor(active/8)+1)+' · ",
-  "第 '+(index+1)+' / 3 組 · ": "Group '+(index+1)+' / 3 · "
+  "第 '+(index+1)+' / 3 組 · ": "Group '+(index+1)+' / 3 · ",
+  "指法指南": "Fingering guide",
+  "關閉選單": "Close menu",
+  "練習清單": "Practice plan",
+  "今日進度": "Daily progress",
+  "快速練習": "Quick practice",
+  "每週練習建議": "Weekly practice guide",
+  "完成練習": "Mark complete",
+  "藍色指法": "Blue fingering",
+  "粉色指法": "Pink fingering",
+  ">休止符<i": ">Rests<i",
+  "答錯了，正確答案：": "Incorrect. Correct answer: ",
+  "✗ 答錯": "✗ Incorrect",
+  "（選 ": " (chose ",
+  " 題 · 依答對率換算百分制，使用提示不計分。": " · Score out of 100. Hinted questions earn no points.",
+  "答對了！": "Correct!",
+  " / 10 題 · 這是哪一種休止符？在 4/4 拍中佔幾拍？": " / 10 · Which rest is this? How long is it in 4/4 time?"
 }

@@ -1,0 +1,22 @@
+<svg class="cover" viewBox="0 0 500 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="case" x2=".4" y2="1"><stop stop-color="#bbbaff"/><stop offset="1" stop-color="#6362dc"/></linearGradient>
+<linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#cfceff"/><stop offset=".38" stop-color="#fdfcff"/><stop offset="1" stop-color="#eeebff"/></linearGradient>
+<linearGradient id="ebony" x2="1" y2="1"><stop stop-color="#393674"/><stop offset="1" stop-color="#171343"/></linearGradient>
+<path id="staff" d="M-60 215 C110 220 48 4 233 42 S403 126 540 20"/>
+<g id="white"><rect width="33" height="122" y="8" rx="4" fill="#aca9ef"/><rect width="33" height="120" rx="4" fill="url(#ivory)"/></g>
+<g id="black"><rect width="20" height="81" x="-8" fill="#221c65" opacity=".23" rx="3"/><rect width="19" height="79" x="-9" fill="#100e36" rx="3"/><rect width="18" height="70" x="-9" fill="url(#ebony)" rx="3"/></g>
+<g id="oct"><use href="#white"/><use href="#white" x="34"/><use href="#white" x="68"/><use href="#white" x="102"/><use href="#white" x="136"/><use href="#white" x="170"/><use href="#white" x="204"/><use href="#black" x="34"/><use href="#black" x="68"/><use href="#black" x="136"/><use href="#black" x="170"/><use href="#black" x="204"/></g>
+</defs>
+<g stroke="white" stroke-opacity=".3" fill="none"><use href="#staff"/><use href="#staff" y="9"/><use href="#staff" y="18"/><use href="#staff" y="27"/><use href="#staff" y="36"/></g>
+<g transform="translate(116 158) rotate(-19) skewX(12)">
+<rect x="-17" y="-28" width="535" height="191" rx="15" fill="#25218c"/>
+<rect x="-17" y="-38" width="535" height="185" rx="14" fill="url(#case)"/>
+<rect x="-5" y="-6" width="499" height="138" rx="6" fill="#302576"/>
+<use href="#oct"/><use href="#oct" x="238"/>
+<g fill="#5146b3"><rect x="4" y="-25" width="45" height="8" rx="4"/><circle cx="67" cy="-21" r="5"/><circle cx="84" cy="-21" r="5"/></g>
+<circle cx="101" cy="-21" r="5" fill="#ffcc79"/>
+</g>
+<g fill="#ffe2a8"><path d="M57 66q0 14 13 15-13 2-13 15-2-13-14-15 13-1 14-15M296 16q0 10 10 11-10 0-10 11-1-11-10-11 10-1 10-11"/></g>
+<g fill="#ecebff" transform="translate(144 35) rotate(12)"><path d="M0 0l39-10v43h-4V1L4 9v34H0z"/><ellipse cx="-6" cy="43" rx="10" ry="7"/><ellipse cx="29" cy="33" rx="10" ry="7"/></g>
+</svg>

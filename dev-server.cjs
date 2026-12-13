@@ -58,8 +58,9 @@ const watcher = setInterval(() => {
 const heartbeat = setInterval(() => {
   for (const client of clients) client.write(': heartbeat\n\n');
 }, 20000);
-server.listen(5173, '127.0.0.1', () => {
-  console.log('Piano practice: http://127.0.0.1:5173 — auto reload enabled');
+const port = Number(process.env.PORT || 5173);
+server.listen(port, '127.0.0.1', () => {
+  console.log(`Piano Studio: http://127.0.0.1:${port}`);
 });
 server.on('error', error => {
   console.error(error.message);

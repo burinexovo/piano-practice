@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'scripts/**'
       - 'index.html'
       - 'piano-practice*.html'
       - '.github/workflows/pages.yml'
@@ -23,6 +26,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verify reproducible bilingual pages
+        run: |
+          python3 scripts/build.py
+          git diff --exit-code -- piano-practice.html piano-practice-en.html
+          node scripts/check.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare static pages
         run: |

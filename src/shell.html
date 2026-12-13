@@ -1,0 +1,46 @@
+<aside id="rail">
+<a class="logo" href="#/daily"><i data-icon="piano"></i>Piano Studio</a>
+{{nav}}
+<button id="guide"><i data-icon="hand"></i>指法指南</button>
+</aside>
+<button id="shade" hidden aria-label="關閉選單"></button>
+<main>
+<header>
+<button id="menu" aria-label="練習分類" aria-controls="rail" aria-expanded="false"><i data-icon="menu"></i></button>
+<div class="page-name"><h1 id="page-title"></h1><time id="date"></time></div>
+<div class="header-actions">
+<span id="piano-audio-status" class="small" role="status">鋼琴音色載入中…</span>
+<a href="piano-practice-en.html" id="language-switch" title="Switch to English" aria-label="Switch to English" lang="en"><i data-icon="globe"></i></a>
+<button id="global-sound"></button><button id="theme-toggle"></button>
+<button id="focus"></button>
+</div>
+</header>
+<dialog id="help"><form method="dialog"><button aria-label="關閉"><i data-icon="x"></i></button></form>{{finger}}</dialog>
+<section id="daily">
+<div class="feature">
+<div class="cover-copy"><div class="kicker" id="daily-kicker"></div>
+<h2 id="current-task"></h2><p id="task-tip"></p>
+<button id="start-session"></button></div>
+{{cover}}
+</div>
+<div class="dashboard">
+<div class="panel plan"><div class="line"><h2>練習清單</h2><span id="duration"></span></div>
+<div id="checklist"></div></div>
+<div class="summary">
+<div class="panel"><h3>今日進度</h3>
+<div class="ring"><b id="percent"></b><small id="progress" aria-live="polite"></small></div>
+<div id="completed-time"></div></div>
+<div class="panel quick"><h3>快速練習</h3>
+<button data-go="reading"><i data-icon="book-open"></i>讀譜複習<i data-icon="chevron-right"></i></button>
+<button data-go="rests"><i data-icon="music-2"></i>休止符<i data-icon="chevron-right"></i></button>
+<button data-go="scales"><i data-icon="piano"></i>音階<i data-icon="chevron-right"></i></button>
+</div></div>
+</div>
+<details class="panel"><summary>每週練習建議</summary><h3>{{daily}}</details>
+</section>
+<dialog id="session"><form method="dialog"><button aria-label="關閉"><i data-icon="x"></i></button></form>
+<h2 id="session-title"></h2><p id="instruction"></p><output id="clock"></output>
+<div class="practicebar"><button class="primary" id="run"></button><button id="restart">重設</button><button id="done">完成練習</button></div>
+<div id="shortcuts"></div></dialog>
+{{lessons}}
+{{credits}}
